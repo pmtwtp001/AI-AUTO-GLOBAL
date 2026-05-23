@@ -1374,6 +1374,100 @@ body {
     color: #aaa;
 }
 
+.form-hint {
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    display: block;
+}
+
+/* 卡片式選項 */
+.card-select-group {
+    display: grid;
+    gap: 12px;
+}
+
+.country-cards {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.region-cards {
+    grid-template-columns: 1fr;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.select-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: var(--white);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.select-card:hover {
+    border-color: #b8c4f0;
+}
+
+.select-card.selected {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+}
+
+.select-card-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.select-card-title {
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.region-cards .select-card {
+    flex-direction: column;
+    gap: 4px;
+}
+
+.region-cards .select-card-title {
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.card-select-loading,
+.card-select-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #888;
+    padding: 20px 12px;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.card-select-empty {
+    color: #c0392b;
+}
+
+@media (max-width: 480px) {
+    .country-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* 付款方式 */
 .payment-methods {
     display: flex;

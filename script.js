@@ -511,6 +511,16 @@ function initOrderForm() {
             return;
         }
         
+        const regionValue = document.getElementById('region')?.value?.trim();
+        if (!regionValue) {
+            const regionCards = document.getElementById('regionCards');
+            if (regionCards) {
+                regionCards.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            alert('請選擇評估時間地點');
+            return;
+        }
+        
         // 顯示載入狀態
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span>⏳ 處理中...</span>';
@@ -528,30 +538,21 @@ function initOrderForm() {
         // 準備表單資料
         const formData = new FormData(form);
         
-        // 🔄 獲取下拉選單的完整文字（而不是只有 value）
-        // 國家地區
-        const countrySelect = document.getElementById('country');
-        if (countrySelect && countrySelect.selectedIndex > 0) {
-            const countryText = countrySelect.options[countrySelect.selectedIndex].text;
-            formData.set('國家地區', countryText);
+        // 國家、行業、評估地區（卡片 / 隱藏欄位）
+        const countryInput = document.getElementById('country');
+        const industryInput = document.getElementById('industry');
+        const regionInput = document.getElementById('region');
+        
+        if (countryInput?.value) {
+            formData.set('國家地區', countryInput.value);
+        }
+        if (industryInput?.value) {
+            formData.set('行業', industryInput.value);
         }
         
-        // 行業
-        const industrySelect = document.getElementById('industry');
-        if (industrySelect && industrySelect.selectedIndex > 0) {
-            const industryText = industrySelect.options[industrySelect.selectedIndex].text;
-            formData.set('行業', industryText);
-        }
-        
-        // 評估地區（時間地點）
-        const regionSelect = document.getElementById('region');
-        let userRegion = '';
-        if (regionSelect && regionSelect.selectedIndex > 0) {
-            const selectedOption = regionSelect.options[regionSelect.selectedIndex];
-            const regionText = selectedOption.text;
-            
-            formData.set('評估地區', regionText);
-            userRegion = regionText; // 保存用于显示
+        let userRegion = regionInput?.value?.trim() || '';
+        if (userRegion) {
+            formData.set('評估地區', userRegion);
         }
         
         // 添加推廣代碼
@@ -691,10 +692,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollAnimations();
     initVideoTracking();
     
-    // 🆕 初始化國家-地區聯動
-    initCountryRegionSync();
-    
-    // ⚠️ 不再默认加载，等用户选择国家后再加载
+    // 卡片式國家 / 評估地點（預設台灣並載入場次）
+    initFormCardSelectors();
 });
 
 // 监听页面可见性变化，暂停/恢复倒计时
@@ -709,112 +708,135 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ========================================
-// 動態加載評估地點（從 Google Apps Script 獲取，根據國家）
+// 卡片式：國家 / 評估地點
 // ========================================
-async function loadRegionOptions(country = 'TW') {
-    try {
-        const regionSelect = document.getElementById('region');
-        
-        if (!regionSelect) {
-            console.warn('⚠️ 找不到評估地區選單元素');
-            return;
+function getSelectedCountryCode() {
+    const selected = document.querySelector('#countryCards .select-card.selected');
+    return selected?.dataset.value || 'TW';
+}
+
+function setCountryCard(countryCode) {
+    const countryInput = document.getElementById('country');
+    const cards = document.querySelectorAll('#countryCards .select-card');
+    
+    cards.forEach(card => {
+        const isSelected = card.dataset.value === countryCode;
+        card.classList.toggle('selected', isSelected);
+        card.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        if (isSelected && countryInput) {
+            countryInput.value = card.dataset.label || COUNTRY_NAMES[countryCode] || countryCode;
         }
-        
-        console.log('📍 正在載入評估地點選項...（國家: ' + country + '）');
-        
-        // 顯示載入中
-        regionSelect.innerHTML = '<option value="">載入中...</option>';
-        regionSelect.disabled = true;
-        
-        // 根據國家獲取對應的地點
-        const response = await fetch(GOOGLE_SCRIPT_URL + '?action=getRegions&country=' + country);
-        const result = await response.json();
-        
-        if (result.success && result.regions && result.regions.length > 0) {
-            // 清空現有選項
-            regionSelect.innerHTML = '<option value="">請選擇...</option>';
-            
-            // 動態添加選項
-            result.regions.forEach(region => {
-                const option = document.createElement('option');
-                option.value = region.id;
-                option.textContent = region.text;
-                regionSelect.appendChild(option);
-            });
-            
-            regionSelect.disabled = false;
-            console.log('✅ 成功載入 ' + result.regions.length + ' 個評估地點（' + country + '）');
-        } else {
-            console.warn('⚠️ 載入評估地點失敗，使用預設選項');
-            // 使用預設選項作為後備
-            if (country === 'MY') {
-                regionSelect.innerHTML = `
-                    <option value="">請選擇...</option>
-                    <option value="my1">待定 - 吉隆坡地點</option>
-                `;
-            } else {
-                regionSelect.innerHTML = `
-                    <option value="">請選擇...</option>
-                    <option value="tw1">待定 - 台灣地點</option>
-                `;
-            }
-            regionSelect.disabled = false;
-        }
-    } catch (error) {
-        console.error('❌ 載入評估地點錯誤:', error);
-        
-        // 出錯時使用預設選項
-        const regionSelect = document.getElementById('region');
-        if (regionSelect) {
-            if (country === 'MY') {
-                regionSelect.innerHTML = `
-                    <option value="">請選擇...</option>
-                    <option value="my1">待定 - 吉隆坡地點</option>
-                `;
-            } else {
-                regionSelect.innerHTML = `
-                    <option value="">請選擇...</option>
-                    <option value="tw1">待定 - 台灣地點</option>
-                `;
-            }
-            regionSelect.disabled = false;
-        }
+    });
+}
+
+function clearRegionSelection() {
+    const regionInput = document.getElementById('region');
+    if (regionInput) {
+        regionInput.value = '';
+    }
+    document.querySelectorAll('#regionCards .select-card').forEach(card => {
+        card.classList.remove('selected');
+        card.setAttribute('aria-pressed', 'false');
+    });
+}
+
+function selectRegionCard(card) {
+    document.querySelectorAll('#regionCards .select-card').forEach(c => {
+        c.classList.remove('selected');
+        c.setAttribute('aria-pressed', 'false');
+    });
+    card.classList.add('selected');
+    card.setAttribute('aria-pressed', 'true');
+    
+    const regionInput = document.getElementById('region');
+    if (regionInput) {
+        regionInput.value = card.dataset.text || '';
     }
 }
 
-// ========================================
-// 監聽國家選擇變化，動態加載對應地點
-// ========================================
-function initCountryRegionSync() {
-    const countrySelect = document.getElementById('country');
-    const regionSelect = document.getElementById('region');
+function renderRegionCards(regions, country) {
+    const container = document.getElementById('regionCards');
+    if (!container) return;
     
-    if (!countrySelect || !regionSelect) {
-        console.warn('⚠️ 找不到國家或地區選單元素');
+    container.innerHTML = '';
+    
+    if (!regions || regions.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'card-select-empty';
+        empty.textContent = country === 'MY' ? '目前尚無馬來西亞場次，請稍後再試' : '目前尚無可選場次，請稍後再試';
+        container.appendChild(empty);
         return;
     }
     
-    // 初始化：禁用評估地區選單，提示用户先选择国家
-    regionSelect.innerHTML = '<option value="">請先選擇國家...</option>';
-    regionSelect.disabled = true;
+    regions.forEach(region => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'select-card';
+        btn.dataset.id = region.id;
+        btn.dataset.text = region.text;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.innerHTML = `<span class="select-card-title">${region.text}</span>`;
+        btn.addEventListener('click', () => selectRegionCard(btn));
+        container.appendChild(btn);
+    });
+}
+
+async function loadRegionCards(country = 'TW') {
+    const container = document.getElementById('regionCards');
+    if (!container) {
+        console.warn('⚠️ 找不到評估地點卡片容器');
+        return;
+    }
     
-    // 監聽國家選擇變化
-    countrySelect.addEventListener('change', function() {
-        const selectedCountry = this.value;
-        console.log('🌍 國家已切換為:', selectedCountry);
+    console.log('📍 正在載入評估地點卡片...（國家: ' + country + '）');
+    clearRegionSelection();
+    container.innerHTML = '<p class="card-select-loading">載入中...</p>';
+    
+    try {
+        const response = await fetch(GOOGLE_SCRIPT_URL + '?action=getRegions&country=' + country);
+        const result = await response.json();
         
-        if (selectedCountry) {
-            // 重置並重新加載評估地點
-            regionSelect.value = '';
-            loadRegionOptions(selectedCountry);
+        if (result.success && result.regions?.length > 0) {
+            renderRegionCards(result.regions, country);
+            console.log('✅ 成功載入 ' + result.regions.length + ' 個評估地點（' + country + '）');
         } else {
-            // 清空評估地點
-            regionSelect.innerHTML = '<option value="">請先選擇國家...</option>';
-            regionSelect.disabled = true;
+            console.warn('⚠️ 載入評估地點失敗，使用預設');
+            const fallback = country === 'MY'
+                ? [{ id: 'my1', text: '待定 - 吉隆坡地點' }]
+                : [{ id: 'tw1', text: '待定 - 台灣地點' }];
+            renderRegionCards(fallback, country);
         }
+    } catch (error) {
+        console.error('❌ 載入評估地點錯誤:', error);
+        const fallback = country === 'MY'
+            ? [{ id: 'my1', text: '待定 - 吉隆坡地點' }]
+            : [{ id: 'tw1', text: '待定 - 台灣地點' }];
+        renderRegionCards(fallback, country);
+    }
+}
+
+function initFormCardSelectors() {
+    const countryCards = document.getElementById('countryCards');
+    if (!countryCards) {
+        console.warn('⚠️ 找不到國家卡片容器');
+        return;
+    }
+    
+    setCountryCard('TW');
+    loadRegionCards('TW');
+    
+    countryCards.querySelectorAll('.select-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const code = card.dataset.value;
+            if (!code || code === getSelectedCountryCode()) return;
+            
+            setCountryCard(code);
+            loadRegionCards(code);
+            console.log('🌍 國家已切換為:', code);
+        });
     });
     
-    console.log('✅ 國家-地區聯動已初始化');
+    console.log('✅ 卡片式國家 / 評估地點已初始化（預設台灣）');
 }
 
 // 添加急迫感效果
