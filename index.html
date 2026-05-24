@@ -593,13 +593,14 @@
                             
                             <input type="hidden" id="industry" name="行業" value="其他">
                             
-                            <div class="form-group">
+                            <div class="form-group" id="regionFieldGroup">
                                 <label><span data-i18n="form-region">希望評估時間地點</span> <span class="required">*</span></label>
                                 <input type="hidden" id="region" name="評估地區" value="">
-                                <div class="card-select-group region-cards" id="regionCards" role="group" aria-label="評估時間地點">
+                                <div class="card-select-group region-cards" id="regionCards" role="group" aria-label="評估時間地點" aria-invalid="false">
                                     <p class="card-select-loading" data-i18n="form-region-loading">載入中...</p>
                                 </div>
                                 <small class="form-hint" data-i18n="form-region-hint">💡 點選卡片選擇場次，地點由系統自動更新</small>
+                                <p class="form-field-error" id="regionFieldError" role="alert">請選擇評估時間地點</p>
                             </div>
                             
                             <div class="form-group">
@@ -623,7 +624,7 @@
                         
                         <!-- 提交按鈕 -->
                         <div class="form-buttons">
-                            <button type="submit" id="submitBtn" class="submit-info-btn">
+                            <button type="submit" id="submitBtn" class="submit-info-btn" disabled>
                                 <span data-i18n="form-submit">📝 提交資料</span>
                             </button>
                         </div>

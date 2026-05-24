@@ -358,7 +358,7 @@ function showSuccessPage(userName, userRegion) {
                 </p>
             </div>
             
-            <button onclick="location.reload()" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; border: none; padding: 15px 40px; font-size: 1.1rem; border-radius: 30px; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);">
+            <button type="button" onclick="restoreOrderFormModalAndClose()" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; border: none; padding: 15px 40px; font-size: 1.1rem; border-radius: 30px; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);">
                 關閉
             </button>
         </div>
@@ -498,70 +498,60 @@ async function submitToGoogleForm(data) {
 }
 
 // 處理表單提交（使用 Google Apps Script，支援動態推廣郵箱）
+function getSubmitButtonHtml() {
+    return '<span data-i18n="form-submit">📝 提交資料</span>';
+}
+
 function initOrderForm() {
     const form = document.getElementById('orderForm');
     const submitBtn = document.getElementById('submitBtn');
+    if (!form || !submitBtn) return;
     
-    form.addEventListener('submit', async (e) => {
+    form.onsubmit = async (e) => {
         e.preventDefault();
         
-        // 驗證表單
         if (!form.checkValidity()) {
             form.reportValidity();
             return;
         }
         
-        const regionValue = document.getElementById('region')?.value?.trim();
-        if (!regionValue) {
-            const regionCards = document.getElementById('regionCards');
-            if (regionCards) {
-                regionCards.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+        if (regionsLoading) {
+            alert('場次載入中，請稍候再提交');
+            return;
+        }
+        
+        const location = getFormLocationValues();
+        if (!location.region) {
+            showRegionFieldError();
             alert('請選擇評估時間地點');
             return;
         }
         
-        // 顯示載入狀態
+        clearRegionFieldError();
+        
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span>⏳ 處理中...</span>';
         
-        // 獲取用戶名稱
         const userName = form.querySelector('[name="姓名"]').value;
-        
-        // 🎯 添加推廣代碼到表單（Google Script 會根據此判斷目標郵箱）
         const refCode = getReferralCode();
         const targetEmail = getTargetEmail();
         
         console.log('🔖 推廣代碼:', refCode || '無');
         console.log('📧 目標郵箱:', targetEmail);
         
-        // 準備表單資料
         const formData = new FormData(form);
+        applyLocationToFormData(formData);
         
-        // 國家、行業、評估地區（卡片 / 隱藏欄位）
-        const countryInput = document.getElementById('country');
         const industryInput = document.getElementById('industry');
-        const regionInput = document.getElementById('region');
-        
-        if (countryInput?.value) {
-            formData.set('國家地區', countryInput.value);
-        }
         if (industryInput?.value) {
             formData.set('行業', industryInput.value);
         }
         
-        let userRegion = regionInput?.value?.trim() || '';
-        if (userRegion) {
-            formData.set('評估地區', userRegion);
-        }
-        
-        // 添加推廣代碼
         if (refCode) {
             formData.append('推廣代碼', refCode);
         }
         formData.append('ref', refCode || '');
         
-        // 🔍 調試：打印所有提交的資料
         console.log('=== 📋 準備提交的表單資料 ===');
         for (let [key, value] of formData.entries()) {
             console.log(`  ${key}: "${value}"`);
@@ -571,7 +561,6 @@ function initOrderForm() {
         try {
             console.log('📤 正在提交到 Google Apps Script...');
             
-            // 提交到 Google Apps Script
             const response = await fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 body: formData
@@ -581,10 +570,7 @@ function initOrderForm() {
             
             if (result.success) {
                 console.log('✅ 提交成功！郵件已發送到:', result.targetEmail || targetEmail);
-                
-                // 顯示成功頁面
-                showSuccessPage(userName, userRegion);
-                form.reset();
+                showSuccessPage(userName, location.region);
             } else {
                 console.error('❌ 提交失敗:', result.message);
                 alert('❌ 提交失敗，請稍後再試或直接聯繫我們的 WhatsApp/LINE\n\n錯誤: ' + result.message);
@@ -593,11 +579,12 @@ function initOrderForm() {
             console.error('⚠️ 提交錯誤:', error);
             alert('❌ 網路錯誤，請檢查網路連接後重試');
         } finally {
-            // 恢復按鈕狀態
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>📝 提交資料</span>';
+            submitBtn.innerHTML = getSubmitButtonHtml();
+            updateSubmitButtonState();
         }
-    });
+    };
+    
+    updateSubmitButtonState();
 }
 
 // 平滑滚动
@@ -680,6 +667,11 @@ function initVideoTracking() {
 
 // 页面加载时初始化所有功能
 document.addEventListener('DOMContentLoaded', () => {
+    const modalContentEl = document.querySelector('#orderModal .modal-content');
+    if (modalContentEl && !window.ORDER_MODAL_ORIGINAL_HTML) {
+        window.ORDER_MODAL_ORIGINAL_HTML = modalContentEl.innerHTML;
+    }
+    
     // 🌐 先初始化語言（必須最先執行）
     initLanguage();
     
@@ -710,6 +702,86 @@ document.addEventListener('visibilitychange', () => {
 // ========================================
 // 卡片式：國家 / 評估地點
 // ========================================
+let regionsLoading = true;
+
+function getFormLocationValues() {
+    const countryInput = document.getElementById('country');
+    const regionInput = document.getElementById('region');
+    const selectedCountry = document.querySelector('#countryCards .select-card.selected');
+    
+    const country = (countryInput?.value || selectedCountry?.dataset.label || '台灣').trim();
+    const region = (regionInput?.value || '').trim();
+    
+    return { country, region };
+}
+
+function applyLocationToFormData(formData) {
+    const { country, region } = getFormLocationValues();
+    formData.set('國家地區', country);
+    formData.set('評估地區', region);
+    return { country, region };
+}
+
+function updateSubmitButtonState() {
+    const submitBtn = document.getElementById('submitBtn');
+    if (!submitBtn) return;
+    
+    const { region } = getFormLocationValues();
+    const canSubmit = !regionsLoading && !!region;
+    submitBtn.disabled = !canSubmit;
+}
+
+function showRegionFieldError() {
+    const group = document.getElementById('regionFieldGroup');
+    const regionCards = document.getElementById('regionCards');
+    if (group) group.classList.add('has-error');
+    if (regionCards) {
+        regionCards.setAttribute('aria-invalid', 'true');
+        regionCards.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+}
+
+function clearRegionFieldError() {
+    const group = document.getElementById('regionFieldGroup');
+    const regionCards = document.getElementById('regionCards');
+    if (group) group.classList.remove('has-error');
+    if (regionCards) regionCards.setAttribute('aria-invalid', 'false');
+}
+
+function resetOrderForm() {
+    const form = document.getElementById('orderForm');
+    if (form) {
+        form.reset();
+        const industry = document.getElementById('industry');
+        if (industry) industry.value = '其他';
+    }
+    clearRegionFieldError();
+    setCountryCard('TW');
+    return loadRegionCards('TW');
+}
+
+function restoreOrderFormModalAndClose() {
+    const modalContent = document.querySelector('#orderModal .modal-content');
+    if (!modalContent || !window.ORDER_MODAL_ORIGINAL_HTML) {
+        location.reload();
+        return;
+    }
+    
+    modalContent.innerHTML = window.ORDER_MODAL_ORIGINAL_HTML;
+    initModal();
+    initOrderForm();
+    initFormCardSelectors();
+    const form = document.getElementById('orderForm');
+    if (form) {
+        form.reset();
+        const industry = document.getElementById('industry');
+        if (industry) industry.value = '其他';
+    }
+    closeModal();
+}
+
+window.restoreOrderFormModalAndClose = restoreOrderFormModalAndClose;
+
 function getSelectedCountryCode() {
     const selected = document.querySelector('#countryCards .select-card.selected');
     return selected?.dataset.value || 'TW';
@@ -738,6 +810,7 @@ function clearRegionSelection() {
         card.classList.remove('selected');
         card.setAttribute('aria-pressed', 'false');
     });
+    updateSubmitButtonState();
 }
 
 function selectRegionCard(card) {
@@ -752,6 +825,8 @@ function selectRegionCard(card) {
     if (regionInput) {
         regionInput.value = card.dataset.text || '';
     }
+    clearRegionFieldError();
+    updateSubmitButtonState();
 }
 
 function renderRegionCards(regions, country) {
@@ -789,6 +864,8 @@ async function loadRegionCards(country = 'TW') {
     }
     
     console.log('📍 正在載入評估地點卡片...（國家: ' + country + '）');
+    regionsLoading = true;
+    updateSubmitButtonState();
     clearRegionSelection();
     container.innerHTML = '<p class="card-select-loading">載入中...</p>';
     
@@ -812,6 +889,9 @@ async function loadRegionCards(country = 'TW') {
             ? [{ id: 'my1', text: '待定 - 吉隆坡地點' }]
             : [{ id: 'tw1', text: '待定 - 台灣地點' }];
         renderRegionCards(fallback, country);
+    } finally {
+        regionsLoading = false;
+        updateSubmitButtonState();
     }
 }
 
@@ -822,20 +902,22 @@ function initFormCardSelectors() {
         return;
     }
     
+    countryCards.onclick = (e) => {
+        const card = e.target.closest('.select-card');
+        if (!card || !countryCards.contains(card)) return;
+        
+        const code = card.dataset.value;
+        if (!code || code === getSelectedCountryCode()) return;
+        
+        setCountryCard(code);
+        clearRegionFieldError();
+        loadRegionCards(code);
+        console.log('🌍 國家已切換為:', code);
+    };
+    
     setCountryCard('TW');
     loadRegionCards('TW');
-    
-    countryCards.querySelectorAll('.select-card').forEach(card => {
-        card.addEventListener('click', () => {
-            const code = card.dataset.value;
-            if (!code || code === getSelectedCountryCode()) return;
-            
-            setCountryCard(code);
-            loadRegionCards(code);
-            console.log('🌍 國家已切換為:', code);
-        });
-    });
-    
+    updateSubmitButtonState();
     console.log('✅ 卡片式國家 / 評估地點已初始化（預設台灣）');
 }
 
