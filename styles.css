@@ -109,6 +109,7 @@ body {
 
 /* 語言切換器 */
 .language-switcher {
+    display: none !important; /* 隱藏右上角語言切換，固定繁體中文 */
     position: fixed;
     top: 60px;
     right: 20px;

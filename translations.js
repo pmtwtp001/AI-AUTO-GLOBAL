@@ -403,22 +403,10 @@ function detectBrowserLanguage() {
 
 // 獲取當前語言
 function getCurrentLanguage() {
-    // 先檢查是否有保存的語言偏好
-    const savedLang = localStorage.getItem('language');
-    
-    if (savedLang) {
-        console.log('📌 使用已保存的語言:', savedLang);
-        return savedLang;
-    }
-    
-    // 如果沒有保存的偏好，則自動檢測
-    const detectedLang = detectBrowserLanguage();
-    console.log('🔍 自動檢測語言:', detectedLang);
-    
-    // 保存檢測到的語言
-    localStorage.setItem('language', detectedLang);
-    
-    return detectedLang;
+    // 需求：所有環境固定預設繁體中文（不依瀏覽器/不讀取 localStorage）
+    const defaultLang = 'zh-TW';
+    localStorage.setItem('language', defaultLang);
+    return defaultLang;
 }
 
 // 設置語言
@@ -545,7 +533,8 @@ function updateSocialMediaImage(lang) {
 
 // 初始化語言
 function initLanguage() {
-    const currentLang = getCurrentLanguage();
+    const currentLang = 'zh-TW';
+    localStorage.setItem('language', currentLang);
     setLanguage(currentLang);
     
     // 更新語言選擇器的當前選中項
