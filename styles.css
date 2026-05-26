@@ -1391,7 +1391,11 @@ body {
 }
 
 .country-cards {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+}
+
+.country-card-hidden {
+    display: none !important;
 }
 
 .region-cards {
