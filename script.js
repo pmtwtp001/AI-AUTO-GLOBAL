@@ -75,6 +75,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// 動態插入的圖片也要顯示（避免全站 img 預設 opacity:0 導致看不見）
+function markImagesLoaded(root = document) {
+    root.querySelectorAll('img').forEach(img => {
+        if (img.complete) {
+            img.classList.add('loaded');
+        } else {
+            img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+            img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
+        }
+    });
+}
+
+const LINE_GROUP_URL = 'https://line.me/ti/g2/lwbHM8cXtERXRSpCKRNz1q7769jgTxzsKA7iTw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default';
+
 // ========================================
 // 推廣人員郵箱對照表
 // ========================================
@@ -328,33 +342,20 @@ function showSuccessPage(userName, userRegion) {
                         💬 透過 LINE 聯繫
                     </h4>
                     <div class="qr-code-container" style="background: white; padding: 20px; border-radius: 10px; display: inline-block; margin-bottom: 10px;">
-                        <img src="data/line-qrcode.png.jpg" alt="LINE QR Code" style="width: 180px; height: 180px; display: block;" onerror="this.style.display='none'; this.parentElement.innerHTML='<p style=color:#666;padding:20px>QR Code 載入中...</p>'">
+                        <img src="data/line-qrcode.png.jpg" alt="LINE QR Code" class="loaded" style="width: 180px; height: 180px; display: block; opacity: 1;" onerror="this.onerror=null; this.src=''; this.alt='QR Code 無法載入，請點下方按鈕加入';">
                     </div>
                     <p style="color: white; font-size: 0.9rem; opacity: 0.95; margin-top: 10px;">
-                        掃描 QR Code 加入 LINE<br>
+                        掃描 QR Code 加入 LINE 官方社群<br>
                         (密碼:13579)
                     </p>
-                </div>
-                
-                <!-- WhatsApp 區塊 -->
-                <div class="contact-section" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
-                    <h4 style="color: white; margin-bottom: 15px; font-size: 1.1rem;">
-                        📱 透過 WhatsApp 聯繫
-                    </h4>
-                    <a href="https://wa.me/886975497841?text=${encodeURIComponent('您好，我是 ' + userName + '，已填寫表單，想了解AI+自媒體創業系統')}" 
-                       target="_blank"
-                       style="display: inline-block; background: white; color: #128C7E; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s;"
-                       onmouseover="this.style.transform='scale(1.05)'"
-                       onmouseout="this.style.transform='scale(1)'">
-                        🟢 立即開啟 WhatsApp
+                    <a href="${LINE_GROUP_URL}" target="_blank" rel="noopener noreferrer"
+                       style="display: inline-block; background: white; color: #06C755; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1rem; margin-top: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        加入 LINE 社群
                     </a>
-                    <p style="color: white; font-size: 0.85rem; opacity: 0.9; margin-top: 15px;">
-                        點擊按鈕將自動開啟 WhatsApp 對話
-                    </p>
                 </div>
                 
                 <p style="color: #666; font-size: 0.9rem; text-align: center; margin-top: 20px;">
-                    ⚡ 選擇您方便的聯繫方式，我們將立即為您服務
+                    ⚡ 加入 LINE 後，我們將立即為您服務
                 </p>
             </div>
             
@@ -363,6 +364,8 @@ function showSuccessPage(userName, userRegion) {
             </button>
         </div>
     `;
+    
+    markImagesLoaded(modalContent);
     
     // 滾動到彈窗頂部
     setTimeout(() => {
@@ -573,7 +576,7 @@ function initOrderForm() {
                 showSuccessPage(userName, location.region);
             } else {
                 console.error('❌ 提交失敗:', result.message);
-                alert('❌ 提交失敗，請稍後再試或直接聯繫我們的 WhatsApp/LINE\n\n錯誤: ' + result.message);
+                alert('❌ 提交失敗，請稍後再試或直接透過 LINE 聯繫我們\n\n錯誤: ' + result.message);
             }
         } catch (error) {
             console.error('⚠️ 提交錯誤:', error);
@@ -777,6 +780,7 @@ function restoreOrderFormModalAndClose() {
         const industry = document.getElementById('industry');
         if (industry) industry.value = '其他';
     }
+    markImagesLoaded(modalContent);
     closeModal();
 }
 
