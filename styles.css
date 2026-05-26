@@ -277,8 +277,10 @@ body {
 }
 
 .strikethrough {
-    color: #e74c3c;
+    color: #f1c40f; /* 更亮的金黃色 */
     text-decoration: line-through;
+    font-size: 2.1rem;
+    font-weight: 800;
 }
 
 .current-price {

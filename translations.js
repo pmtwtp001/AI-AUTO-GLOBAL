@@ -11,9 +11,9 @@ const translations = {
         'feature-2': '✅ 從零開始，用AI開啟你的創業人生！',
         'feature-3': '✅ 不需要懂技術，不需要大資金，只要願意學、願意行動',
         'feature-4': '✅ 下一波創業潮，不是開店、不是加盟，而是「AI＋自媒體」',
-        'original-price': 'AI＋自媒體創業系統',
+        'original-price': '',
         'current-price': '✅ 立即了解',
-        'highlight': '限時免費',
+        'highlight': '限時只收場地費 NT$200元',
         'urgency-text': '⏱️ 優惠結束 → 立刻回到 NT$2,000！截止 11.59pm ⏱️',
         'cta-button': '搶先報名',
         
@@ -459,24 +459,25 @@ function updatePageLanguage(lang) {
 function updateSocialMediaImage(lang) {
     console.log('🖼️ updateSocialMediaImage 被調用，語言參數:', lang);
     
-    // 根據語言選擇圖片
-    let imageName;
+    // 社群分享圖 vs 頁面主視覺圖（可分開設定）
+    let shareImageName;
+    let heroImageName;
     if (lang === 'zh-CN') {
-        // 簡體中文使用 AIMakeMoneyC.png
-        imageName = 'AIMakeMoneyC.png';
-        console.log('✅ 匹配到簡體中文，使用:', imageName);
+        shareImageName = 'AIMakeMoneyC.png';
+        heroImageName = 'AIMakeMoneyC.png';
+        console.log('✅ 匹配到簡體中文，社群/主圖:', shareImageName);
     } else if (lang === 'en') {
-        // 英文使用 AIMakeMoneyE.png
-        imageName = 'AIMakeMoneyE.png';
-        console.log('✅ 匹配到英文，使用:', imageName);
+        shareImageName = 'AIMakeMoneyE.png';
+        heroImageName = 'AIMakeMoneyE.png';
+        console.log('✅ 匹配到英文，社群/主圖:', shareImageName);
     } else {
-        // 繁體中文（默認）使用 AIMakeMoney.png
-        imageName = 'AIMakeMoney.png';
-        console.log('✅ 使用繁體中文圖片:', imageName);
+        shareImageName = 'm.jpg';
+        heroImageName = '1.jpg';
+        console.log('✅ 繁體中文：社群分享', shareImageName, '、頁面主圖', heroImageName);
     }
     
     const baseUrl = 'https://ifittw01-ai.github.io/AI-auto-global/data/';
-    const imageUrl = baseUrl + imageName;
+    const imageUrl = baseUrl + shareImageName;
     
     // 更新 Open Graph 圖片（Facebook、LINE 等會讀取）
     const ogImage = document.querySelector('meta[property="og:image"]');
@@ -484,7 +485,7 @@ function updateSocialMediaImage(lang) {
     
     if (ogImage) {
         ogImage.setAttribute('content', imageUrl);
-        console.log('✅ 已更新 og:image 為:', imageName);
+        console.log('✅ 已更新 og:image 為:', shareImageName);
     }
     
     if (ogImageSecure) {
@@ -495,7 +496,7 @@ function updateSocialMediaImage(lang) {
     const lineImage = document.querySelector('meta[name="line:image"]');
     if (lineImage) {
         lineImage.setAttribute('content', imageUrl);
-        console.log('✅ 已更新 LINE 圖片為:', imageName);
+        console.log('✅ 已更新 LINE 圖片為:', shareImageName);
     }
     
     // 更新 Twitter Card 圖片
@@ -507,11 +508,11 @@ function updateSocialMediaImage(lang) {
     // 🖼️ 更新頁面上顯示的主圖片
     const heroImage = document.querySelector('.hero-main-image');
     if (heroImage) {
-        heroImage.src = 'data/' + imageName;
-        console.log('✅ 已更新頁面主圖片為:', imageName);
+        heroImage.src = 'data/' + heroImageName;
+        console.log('✅ 已更新頁面主圖片為:', heroImageName);
     }
     
-    // 🖼️ 更新頂部圖片（top.png）
+    // 🖼️ 更新頂部圖片（top.jpg）
     let topImageName;
     if (lang === 'zh-CN') {
         topImageName = 'topC.png';
@@ -520,7 +521,7 @@ function updateSocialMediaImage(lang) {
         topImageName = 'topE.png';
         console.log('✅ 匹配到英文，使用頂部圖片:', topImageName);
     } else {
-        topImageName = 'top.png';
+        topImageName = 'top.jpg';
         console.log('✅ 使用繁體中文頂部圖片:', topImageName);
     }
     
