@@ -858,6 +858,11 @@ function renderRegionCards(regions, country) {
         btn.addEventListener('click', () => selectRegionCard(btn));
         container.appendChild(btn);
     });
+
+    const firstCard = container.querySelector('.select-card');
+    if (firstCard) {
+        selectRegionCard(firstCard);
+    }
 }
 
 async function loadRegionCards(country = 'TW') {
