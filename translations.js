@@ -471,7 +471,7 @@ function updateSocialMediaImage(lang) {
         heroImageName = 'AIMakeMoneyE.png';
         console.log('✅ 匹配到英文，社群/主圖:', shareImageName);
     } else {
-        shareImageName = 'm.jpg';
+        shareImageName = 'share.jpg';
         heroImageName = '1.jpg';
         console.log('✅ 繁體中文：社群分享', shareImageName, '、頁面主圖', heroImageName);
     }
