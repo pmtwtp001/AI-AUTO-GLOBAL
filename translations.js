@@ -477,7 +477,7 @@ function updateSocialMediaImage(lang) {
     }
     
     const baseUrl = 'https://ifittw01-ai.github.io/AI-auto-global/data/';
-    const imageUrl = baseUrl + shareImageName + (shareImageName === 'share.jpg' ? '?v=2' : '');
+    const imageUrl = baseUrl + shareImageName + (shareImageName === 'share.jpg' ? '?v=3' : '');
     
     // 更新 Open Graph 圖片（Facebook、LINE 等會讀取）
     const ogImage = document.querySelector('meta[property="og:image"]');
