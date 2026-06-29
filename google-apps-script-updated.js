@@ -133,7 +133,6 @@ function doPost(e) {
     const customerRegion = params['評估地區'] || '';
     const customerLineId = params['LINE_ID'] || params['LINE ID'] || '未提供';
     const customerWhatsapp = params['WhatsApp號碼'] || params['WhatsApp'] || '未提供';
-    const newsletter = params['訂閱電子報'] === 'on' ? '是' : '否';
     
     // 記錄日誌
     Logger.log('📧 準備處理表單提交...');
@@ -154,20 +153,22 @@ function doPost(e) {
     try {
       const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
       let dataSheet = spreadsheet.getSheetByName('客戶報名記錄');
+      const customerRecordHeaders = [
+        '報名時間', '客戶姓名', '電話號碼', '電子郵件', '國家地區',
+        '行業', '評估地點', 'LINE ID', 'WhatsApp', '推廣代碼'
+      ];
       
       if (!dataSheet) {
         dataSheet = spreadsheet.insertSheet('客戶報名記錄');
-        dataSheet.appendRow([
-          '時間戳記', '姓名', '電子郵件', '電話號碼', '國家地區', 
-          '行業', '評估地區', 'LINE ID', 'WhatsApp號碼', '推廣代碼'
-        ]);
       }
+      dataSheet.getRange(1, 1, 1, customerRecordHeaders.length).setValues([customerRecordHeaders]);
+      dataSheet.setFrozenRows(1);
       
       dataSheet.appendRow([
         new Date(),
         customerName,
-        customerEmail,
         customerPhone,
+        customerEmail,
         customerCountry,
         customerIndustry,
         customerRegion,
@@ -199,7 +200,6 @@ function doPost(e) {
 評估地區：${customerRegion}
 LINE ID：${customerLineId}
 WhatsApp：${customerWhatsapp}
-訂閱電子報：${newsletter}
 
 推廣代碼：${refCode || '無（預設）'}
 

@@ -140,35 +140,33 @@ function saveCustomerToSheet(customerData) {
     
     const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
     let sheet = spreadsheet.getSheetByName(SHEET_NAME_CUSTOMERS);
+    const headers = [
+      '報名時間', '客戶姓名', '電話號碼', '電子郵件',
+      '國家地區', '行業', '評估地點',
+      'LINE ID', 'WhatsApp', '推廣代碼'
+    ];
     
     // 如果工作表不存在，创建它并添加标题行
     if (!sheet) {
       Logger.log('📝 创建新工作表: ' + SHEET_NAME_CUSTOMERS);
       sheet = spreadsheet.insertSheet(SHEET_NAME_CUSTOMERS);
-      
-      // 添加标题行（加粗、背景色）
-      const headers = [
-        '報名時間', '客戶姓名', '電話號碼', '電子郵件', 
-        '國家地區', '行業', '評估地區', 
-        'LINE ID', 'WhatsApp', '訂閱電子報',
-        '推廣代碼', '推廣人員姓名', '推廣人員郵箱'
-      ];
-      
-      sheet.appendRow(headers);
-      
-      // 设置标题行格式
-      const headerRange = sheet.getRange(1, 1, 1, headers.length);
-      headerRange.setFontWeight('bold');
-      headerRange.setBackground('#4285f4');
-      headerRange.setFontColor('#ffffff');
-      
-      // 冻结标题行
-      sheet.setFrozenRows(1);
-      
-      // 自动调整列宽
-      for (let i = 1; i <= headers.length; i++) {
-        sheet.autoResizeColumn(i);
-      }
+    }
+
+    // 同步標題列，避免既有工作表刪欄後欄位名稱仍錯位
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    
+    // 设置标题行格式
+    const headerRange = sheet.getRange(1, 1, 1, headers.length);
+    headerRange.setFontWeight('bold');
+    headerRange.setBackground('#4285f4');
+    headerRange.setFontColor('#ffffff');
+    
+    // 冻结标题行
+    sheet.setFrozenRows(1);
+    
+    // 自动调整列宽
+    for (let i = 1; i <= headers.length; i++) {
+      sheet.autoResizeColumn(i);
     }
     
     // 添加客户数据
@@ -183,10 +181,7 @@ function saveCustomerToSheet(customerData) {
       customerData.customerRegion,    // 评估地区
       customerData.customerLineId,    // LINE ID
       customerData.customerWhatsapp,  // WhatsApp
-      customerData.newsletter,        // 訂閱電子報
-      customerData.refCode || '無',   // 推廣代碼
-      customerData.promoterName || 'AI+自媒體創業系統',  // 推廣人員姓名
-      customerData.targetEmail        // 推廣人員郵箱
+      customerData.refCode || '無'    // 推廣代碼
     ];
     
     sheet.appendRow(rowData);
@@ -255,7 +250,6 @@ function doPost(e) {
     const customerRegion = params['評估地區'] || '';
     const customerLineId = params['LINE_ID'] || params['LINE ID'] || '未提供';
     const customerWhatsapp = params['WhatsApp號碼'] || params['WhatsApp'] || '未提供';
-    const newsletter = params['訂閱電子報'] === 'on' ? '是' : '否';
     
     Logger.log('📧 准备发送邮件...');
     Logger.log('推广代码: ' + refCode);
@@ -275,7 +269,6 @@ function doPost(e) {
       customerRegion: customerRegion,
       customerLineId: customerLineId,
       customerWhatsapp: customerWhatsapp,
-      newsletter: newsletter,
       refCode: refCode,
       targetEmail: promoterInfo.email,
       promoterName: promoterInfo.name
@@ -299,7 +292,6 @@ function doPost(e) {
 評估地區：${customerRegion}
 LINE ID：${customerLineId}
 WhatsApp：${customerWhatsapp}
-訂閱電子報：${newsletter}
 
 推廣代碼：${refCode || '無（預設）'}
 
