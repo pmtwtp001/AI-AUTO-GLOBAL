@@ -476,7 +476,7 @@ function updateSocialMediaImage(lang) {
         console.log('✅ 繁體中文：社群分享', shareImageName, '、頁面主圖', heroImageName);
     }
     
-    const baseUrl = 'https://ifittw01-ai.github.io/AI-auto-global/data/';
+    const baseUrl = 'https://cute-sundae-cc992d.netlify.app/data/';
     const imageUrl = baseUrl + shareImageName + (shareImageName === 'share.jpg' ? '?v=3' : '');
     
     // 更新 Open Graph 圖片（Facebook、LINE 等會讀取）

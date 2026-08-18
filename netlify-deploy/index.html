@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 陌生開發系統</title>
+    
+    <!-- Open Graph / 社交媒體分享預覽 - LINE專用優化 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="“最強陌開系統”5萬學費全額贊助">
+    <!--<meta property="og:description" content="全額贊助">-->
+    <meta property="og:url" content="https://cute-sundae-cc992d.netlify.app/">
+    <meta property="og:image" content="https://cute-sundae-cc992d.netlify.app/data/share.jpg?v=3">
+    <meta property="og:image:secure_url" content="https://cute-sundae-cc992d.netlify.app/data/share.jpg?v=3">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="“最強陌開系統”5萬學費全額贊助">
+    
+    <!-- LINE專用優化 -->
+    <meta name="line:card" content="summary_large_image">
+    <meta name="line:title" content="“最強陌開系統”5萬學費全額贊助">
+    <!--<meta name="line:description" content="全額贊助">-->
+    <meta name="line:image" content="https://cute-sundae-cc992d.netlify.app/data/share.jpg?v=3">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="“最強陌開系統”5萬學費全額贊助">
+    <!--<meta name="twitter:description" content="全額贊助">-->
+    <meta name="twitter:image" content="https://cute-sundae-cc992d.netlify.app/data/share.jpg?v=3">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://cute-sundae-cc992d.netlify.app/">
+    
+    <!-- Additional meta tags for better social media recognition -->
+    <meta name="description" content="“最強陌開系統”5萬學費全額贊助">
+    <meta name="keywords" content="AI,龍蝦,陌生開發,自媒體,創業,賺錢,課程">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="translations.js" as="script">
+    <link rel="preload" href="script.js" as="script">
+    
+    <!-- DNS 预解析 -->
+    <link rel="dns-prefetch" href="https://script.google.com">
+    <link rel="dns-prefetch" href="https://cdn.sheetjs.com">
+    
+    <!-- SheetJS 用於生成 Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js" defer></script>
+</head>
+<body>
+    <!-- 页面加载进度条 
+    <div id="loading-bar"></div>
+    
+     語言切換器 
+    <div class="language-switcher">
+        <select id="language-select" onchange="setLanguage(this.value)">
+            <option value="zh-TW">繁體中文</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    -->
+
+    <!-- 顶部优惠倒计时横幅（勿讓社群擷取為分享摘要） -->
+    <div class="top-banner" data-nosnippet>
+        <div class="container">
+            <p><span data-i18n="countdown-banner-text">⚡ 限時報名！截止時間僅剩</span> <span id="countdown-banner">15:00:00</span></p>
+        </div>
+    </div>
+
+    <!-- 顶部主视觉图 -->
+    <div class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/top.jpg" alt="AI自媒體創業系統" class="hero-top-image" loading="lazy" width="1200" height="630">
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <!--<div class="media-logos">
+                <p>Windows | macOS | Android | iOS / iPadOS| Virtual | AWS | IBM | Google | Microsoft | Apple | Amazon | Facebook | Twitter | Instagram | LinkedIn | YouTube | TikTok | </p>
+            </div>-->
+            
+            <h1 class="main-headline" data-i18n="main-headline">
+                讓產品，曝光-曝光-再曝光！
+            </h1>
+            
+            <div class="offer-box">
+                <!--<ul class="features-list">
+                    <li data-i18n="feature-1">✅ 用AI與自媒體，打造屬於你的事業系統！</li>
+                    <li data-i18n="feature-2">✅ 從零開始，用AI開啟你的創業人生！</li>
+                    <li data-i18n="feature-3">✅ 不需要懂技術，不需要大資金，只要願意學、願意行動</li>
+                    <li data-i18n="feature-4">✅ 下一波創業潮，不是開店、不是加盟，而是「AI＋自媒體」</li>
+                </ul>-->
+                
+                <div class="pricing">
+                    <p class="original-price"><span data-i18n="original-price"></span><span class="strikethrough">NT$2,000元.</span></p>
+                    <p class="current-price"><span data-i18n="current-price">✅ 立即了解</span> <span class="highlight" data-i18n="highlight">限時只收場地費 NT$200元</span>！</p>
+                </div>
+                
+                <button class="cta-button pulse" data-i18n="cta-button">搶先報名</button>
+                
+                <p class="urgency-text" data-i18n="urgency-text">⏱️ 優惠結束 → 立刻回到 NT$2,000！截止 11.59pm ⏱️</p>
+            </div>
+
+            <!-- 倒计时器 -->
+            <div class="countdown-timer">
+                <div class="timer-item">
+                    <span class="timer-value" id="days">00</span>
+                    <span class="timer-label" data-i18n="timer-days">天</span>
+                </div>
+                <div class="timer-item">
+                    <span class="timer-value" id="hours">00</span>
+                    <span class="timer-label" data-i18n="timer-hours">時</span>
+                </div>
+                <div class="timer-item">
+                    <span class="timer-value" id="minutes">00</span>
+                    <span class="timer-label" data-i18n="timer-minutes">分</span>
+                </div>
+                <div class="timer-item">
+                    <span class="timer-value" id="seconds">00</span>
+                    <span class="timer-label" data-i18n="timer-seconds">秒</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频演示区 
+    <section class="video-section">
+        <div class="container">
+            <p class="video-instruction" data-i18n="video-instruction">🔊 確保你打開聲音，等待影片載入...</p>
+            <div class="video-wrapper">
+                <video id="mainVideo" width="100%" height="100%" controls controlsList="nodownload" autoplay muted loop playsinline style="border: none;">
+                    <source src="data/IG6.mp4" type="video/mp4">
+                    您的瀏覽器不支援影片播放。
+                </video>
+            </div>
+        </div>
+    </section>
+    -->
+    <!-- 目标受众区 
+    <section class="target-audience">
+        <div class="container">
+            <h2 class="section-title" data-i18n="target-audience-title">誰適合與需要？</h2>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <h3 data-i18n="audience-1-title">做預約服務的你</h3>
+                    <p data-i18n="audience-1-subtitle">顧問 / 諮詢師 / 美容 / 教育 / 交易導師</p>
+                    <p data-i18n="audience-1-text">
+                        🌍 在這個AI時代，你不需要等待別人給你機會。
+                        現在，人人都能用AI打造個人品牌、開啟第二收入，
+                        即使沒有技術、沒有團隊，也能靠AI+自媒體創造被動收入！</p>
+                </div>
+                <div class="audience-card">
+                    <h3 data-i18n="audience-2-title">做招商加盟的你</h3>
+                    <p data-i18n="audience-2-subtitle">保險團隊 / 微商 / 餐飲招商</p>
+                    <p data-i18n="audience-2-text">🌍 我們幫助你建立一套完整的「AI × 自媒體創業系統」——
+                        從AI工具應用、內容行銷、品牌打造，到獲利變現，
+                        一步步帶你從0開始，找到你的人生新方向。</p>
+                </div>
+                <div class="audience-card">
+                    <h3 data-i18n="audience-3-title">每天上班打卡的你</h3>
+                       <p data-i18n="audience-3-subtitle">行政 / 會計 / 助理 / 客服 / 行銷 / 內勤業務 / 社群小編</p>
+                    <p data-i18n="audience-3-text">🌍 無論你是媽媽、上班族、自由工作者、或剛起步的創業者，
+                        只要你願意學習、願意改變，
+                        這套系統就能讓你用AI放大你的能力，
+                        讓世界看見你、聽見你、並願意為你的價值付費。</p>
+                </div>
+                <div class="audience-card">
+                    <h3 data-i18n="audience-4-title">做網路新媒體的你</h3>
+                    <p data-i18n="audience-4-subtitle">自由業者 / 網路服務 / 個人教練 / 課程銷售 / 網紅 / 自媒體</p>
+                    <p data-i18n="audience-4-text">🌍 你不是沒能力，只是缺少一個能讓努力變現的系統，
+                        才華一直都在，只需要一個方法，讓它變成收入。
+                        你不是沒機會，只是還沒用對工具與方向。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+    <!-- Before vs After 对比区 
+    <section class="comparison-section">
+        <div class="container">
+            <div class="comparison-wrapper">
+                <div class="before-box">
+                    <!-- 痛点图片 
+                    <div class="comparison-image-wrapper">
+                        <img src="data/cannot get customer.png" alt="無法獲客的困擾" class="comparison-image" loading="lazy">
+                    </div>
+                    <h2 data-i18n="comparison-before">之前</h2>
+                    <ul>
+                        <li data-i18n="before-1">❌ 每天忙到深夜，卻看不到成果。</li>
+                        <li data-i18n="before-2">❌ 一邊工作一邊顧家，始終力不從心。</li>
+                        <li data-i18n="before-3">❌ 想做品牌，卻沒方向又沒時間。</li>
+                        <li data-i18n="before-4">❌ 用盡力氣推廣，收入仍不穩定。</li>
+                        <li data-i18n="before-5">❌ 有能力有熱情，卻不懂變現方法。</li>
+                    </ul>
+                </div>
+                
+                <div class="vs-divider">
+                    <span>VS</span>
+                </div>
+                
+                <div class="after-box">
+                    <!-- 成功获客图片 
+                    <div class="comparison-image-wrapper">
+                        <img src="data/get customer.png" alt="成功獲客" class="comparison-image" loading="lazy" width="800" height="600">
+                    </div>
+                    <h2 data-i18n="comparison-after">之後</h2>
+                    <ul>
+                        <li data-i18n="after-1">✅ 為自己創造客製化AI智能體打造創業SOP</li>
+                        <li data-i18n="after-2">✅ 學會正確引流方式 直接主動找精準顧客</li>
+                        <li data-i18n="after-3">✅ 收入自動運轉，時間自由又踏實。</li>
+                        <li data-i18n="after-4">✅ 有清楚方向，每一步都看得見成果。</li>
+                        <li data-i18n="after-5">✅ <strong>工作有熱情，生活也重新發光。</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新日常场景 
+    <section class="new-daily-life">
+        <div class="container">
+            <h2 class="section-title special-title" data-i18n="daily-life-title">有了AI+自媒體創業系統之後....</h2>
+            
+            <!-- 系統示意圖 
+            <div class="daily-life-image">
+                <img src="data/signed.png" alt="客戶自動簽約示意圖" loading="lazy" width="1200" height="675">
+            </div>
+            
+            <div class="daily-scenarios">
+                <div class="scenario-item">
+                    <div class="scenario-icon">☀️</div>
+                    <p data-i18n="scenario-1">起床時不再擔心要塞車出門"</p>
+                </div>
+                <div class="scenario-item">
+                    <div class="scenario-icon">🤖</div>
+                    <p data-i18n="scenario-2">有客戶自動報名或預約了解服務</p>
+                </div>
+                <div class="scenario-item">
+                    <div class="scenario-icon">💼</div>
+                    <p data-i18n="scenario-3">系統已自動發出感謝或回覆，加line 或 whatsapp 或 簡訊通知客戶</p>
+                </div>
+                <div class="scenario-item">
+                    <div class="scenario-icon">🎯</div>
+                    <p data-i18n="scenario-4">有網路何必走馬路,有流量何必等客戶</p>
+                </div>
+                <div class="scenario-item">
+                    <div class="scenario-icon">⚡</div>
+                    <p data-i18n="scenario-5">一人，就能撐起完整內容吸客系統</p>
+                </div>
+                <div class="scenario-item">
+                    <div class="scenario-icon">💰</div>
+                    <p data-i18n="scenario-6">訓練團隊簡單複製</p>
+                </div>
+            </div>
+            <p class="highlight-text" data-i18n="highlight-text">✨ 這就是系統帶來的自由 ✨</p>
+        </div>
+    </section>
+
+    <!-- 系统演示案例 
+    <section class="demo-cases">
+        <div class="container">
+            <div class="cases-grid">
+                <div class="case-card">
+                    <img src="data/1.png" alt="諮詢師案例" style="width: 100%; border-radius: 8px; margin-bottom: 15px;" loading="lazy">
+                    <h3>諮詢師</h3>
+                    <p>發了2篇內容就有人預約諮詢課程</p>
+                </div>
+                <div class="case-card">
+                    <img src="data/2.png" alt="保險&招商案例" style="width: 100%; border-radius: 8px; margin-bottom: 15px;" loading="lazy">
+                    <h3>保險&招商</h3>
+                    <p>說明會前一天滿席，不再靠廣告</p>
+                </div>
+                <div class="case-card">
+                    <img src="data/3.png" alt="自由工作者案例" style="width: 100%; border-radius: 8px; margin-bottom: 15px;" loading="lazy">
+                    <h3>自由工作者</h3>
+                    <p>剛睡醒，手機跳出客戶詢問：有人要服務</p>
+                </div>
+                <div class="case-card">
+                    <img src="data/4.png" alt="教育顧問案例" style="width: 100%; border-radius: 8px; margin-bottom: 15px;" loading="lazy">
+                    <h3>教育顧問</h3>
+                    <p>使用一周後，十幾個家長帶孩子來上體驗課</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+    <!-- CTA中间区 
+    <section class="mid-cta">
+        <div class="container">
+            <p class="urgency-badge" data-i18n="urgency-badge">報名人數已超過 92%，優惠隨時截止</p>
+            <div class="pricing">
+                <p class="original-price"> <span class="strikethrough" data-i18n="mid-cta-original">原價 NT$2,000元</span></p>
+                <p class="current-price"><span data-i18n="mid-cta-current">✅ 現在限時線上報名中</span> <span class="highlight" data-i18n="highlight">限時免費</span>！</p>
+            </div>
+            <button class="cta-button pulse" data-i18n="cta-button">搶先報名</button>
+            <p class="package-info" data-i18n="package-info">AI+自媒體創業系統</p>
+        </div>
+    </section>
+
+    <!-- 学员评价 
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title stroke-title" data-i18n="testimonials-title">真實學員回饋</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="data/1.png" alt="Louis Lin" class="avatar" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4 data-i18n="testimonial-1-name">林先生</h4>
+                            <p class="role" data-i18n="testimonial-1-role">銀行經理</p>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text" data-i18n="testimonial-1-text">
+                        有了<strong>AI+自媒體創業系統</strong>，原來愛運動的我也能成為網路自媒體創業者， 
+                        直接跟著實操，收入很快超過我上班的收入，現在有非常多的時間可以騎腳踏車,爬山,游泳,練球,等等，<strong>生活品質大大提升</strong>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="data/3.png" alt="陳麗卿" class="avatar" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4 data-i18n="testimonial-2-name">高小姐</h4>
+                            <p class="role" data-i18n="testimonial-2-role">餐飲業者</p>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text" data-i18n="testimonial-2-text">
+                        報名<strong>AI+自媒體創業系統</strong>，一開始還有點懷疑，就試試吧。沒想到一啟動系統，
+                        不到一週，<strong>就有人自己找上門了！</strong>真的太神奇了
+                    </p>
+                </div>
+
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="data/4.png" alt="宜臻" class="avatar" loading="lazy">
+                        <div class="testimonial-info">
+                            <h4 data-i18n="testimonial-3-name">曾小姐</h4>
+                            <p class="role" data-i18n="testimonial-3-role">護理師</p>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text" data-i18n="testimonial-3-text">
+                        高壓力的工作環境下，如果沒有樂觀的心態，真的很難撐下去，很開心遇到<strong>AI+自媒體創業系統，</strong>本來還擔心太複雜，沒想到有團隊幫忙，<strong>不只找到方法與機會，</strong>
+                        還可以學會最先進的AI與自媒體變現能力，真的太棒了。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    -->
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/1.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/2.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/3.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/4.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/5.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/6.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/7.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/8.jpg" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    <section class="hero-image-section">
+        <div class="hero-image-wrapper">
+            <img src="data/signed.png" alt="AI+自媒體創業系統" class="hero-main-image" loading="lazy" width="1200" height="630">
+        </div>
+    </section>
+    
+    <section class="mid-cta">
+        <div class="container">
+            <p class="urgency-badge" data-i18n="urgency-badge">報名人數已超過 92%，優惠隨時截止</p>
+            <div class="pricing">
+                <p class="original-price"> <span class="strikethrough" data-i18n="mid-cta-original">原價 NT$2,000元</span></p>
+                <p class="current-price"><span data-i18n="mid-cta-current">✅ 現在限時線上報名中</span> <span class="highlight" data-i18n="highlight">限時只收場地費 NT$200元</span>！</p>
+            </div>
+            <button class="cta-button pulse" data-i18n="cta-button">搶先報名</button>
+            <!--<p class="package-info" data-i18n="package-info">AI+自媒體創業系統</p>-->
+        </div>
+    </section>
+
+    <!-- 包含内容 
+    <section class="whats-included">
+        <div class="container">
+            <h2 class="section-title">你將獲得什麼？</h2>
+            <div class="included-grid">
+                <div class="included-item">
+                    <div class="item-number">1</div>
+                    <h3>MIGRITY會員專區（客服協助）</h3>
+                    <p>隨時登入系統、邊學邊做，不會可以詢問</p>
+                </div>
+                <div class="included-item">
+                    <div class="item-number">2</div>
+                    <h3>26堂實戰教學課程</h3>
+                    <p>一步步從0打造你的「自動引流 → 自動預約」系統</p>
+                </div>
+                <div class="included-item">
+                    <div class="item-number">3</div>
+                    <h3>12大行業內容爆款範本</h3>
+                    <p>一鍵生成吸引客戶上門的內容</p>
+                </div>
+                <div class="included-item">
+                    <div class="item-number">4</div>
+                    <h3>自動轉化系統：自動預約 & 報名</h3>
+                    <p>無需寫程式碼，即可建立自動諮詢預約/招商報名系統</p>
+                </div>
+                <div class="included-item">
+                    <div class="item-number">5</div>
+                    <h3>Live課《一人公司賺錢機器》</h3>
+                    <p>學會將流量變收入，打造真正「引流 + 成交」商業閉環</p>
+                </div>
+            </div>
+        </div>
+    </section>
+--> 
+    <!-- 订单摘要/定价 
+    <section class="order-summary">
+        <div class="container">
+            <div class="order-box">
+                <h2>訂單摘要</h2>
+                <h3>AI自動引客系統+課程</h3>
+                <p class="subtitle">直接給你範本 + 搭好系統</p>
+                
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>系統優惠即將結束，回到原價！</span>
+                    </div>
+                    <div class="price-display">
+                        <span class="old-price">NT$6,927</span>
+                        <span class="discount">-75%</span>
+                        <span class="new-price">NT$1,727</span>
+                    </div>
+                    <div class="guarantee">
+                        <p>✅ 7天學不會退包</p>
+                    </div>
+                </div>
+
+                <div class="whats-included-summary">
+                    <h4>內容包含：</h4>
+                    <ul>
+                        <li>✓ MIGRITY學習會員專區</li>
+                        <li>✓ 26堂實戰教學課程</li>
+                        <li>✓ 12大行業內容爆款範本</li>
+                        <li>✓ 自動轉化系統：自動預約 & 報名</li>
+                        <li>✓ Live課：4小時《一人公司賺錢機器》</li>
+                    </ul>
+                </div>
+
+                <button class="cta-button large pulse">立即開始</button>
+            </div>
+        </div>
+    </section>
+--> 
+    <!-- FAQ区域 
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="faq-title">常見問題</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-i18n="faq-q1">可以試試看嗎？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq-a1">當然可以，系統目前很成熟，已經有非常多學員配合。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-i18n="faq-q3">需要學多久才會？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq-a3">我們提供各種不同資源，您可以選擇自己需要的部分，學習時間因人而異，一般來說，學習時間在1-3周之間。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-i18n="faq-q4">會影響原本的工作嗎？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-i18n="faq-a4">完全不會影響原本的工作，當收入超過原本的工作收入時，您可以選擇辭職，專心做自己喜歡的事情。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="copyright" style="margin: 0;" data-i18n="copyright">© 2025. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 订单表单模态框 -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 data-i18n="modal-title">🎉 立即獲取優惠</h2>
+                <p class="modal-subtitle" data-i18n="modal-subtitle">填寫資料，開始您的AI自動引客之旅</p>
+            </div>
+            
+            <div class="order-form-wrapper">
+                <!-- 左侧：订单摘要 -->
+                <!--<div class="order-summary-sidebar">
+                    <h3>訂單摘要</h3>
+                    <div class="product-info">
+                        <h4>AI自動引客系統+課程</h4>
+                        <p>直接給你範本 + 搭好系統</p>
+                    </div>
+                    
+                    <div class="price-info">
+                        <div class="price-row">
+                            <span>原價</span>
+                            <span class="old-price-text">NT$6,927</span>
+                        </div>
+                        <div class="price-row discount-row">
+                            <span>限時優惠 (-75%)</span>
+                            <span class="discount-text">-NT$5,200</span>
+                        </div>
+                        <hr>
+                        <div class="price-row total-row">
+                            <span>今日特價</span>
+                            <span class="new-price-text">NT$1,727</span>
+                        </div>
+                    </div>
+                    
+                    <div class="included-items">
+                        <h4>✓ 內容包含：</h4>
+                        <ul>
+                            <li>MIGRITY學習會員專區</li>
+                            <li>26堂實戰教學課程</li>
+                            <li>12大行業內容爆款範本</li>
+                            <li>自動轉化系統：自動預約 & 報名</li>
+                            <li>Live課：4小時《一人公司賺錢機器》</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="guarantee-badge">
+                        <span class="badge-icon">✅</span>
+                        <span>7天學不會退包</span>
+                    </div>
+                </div>-->
+                
+                <!-- 右侧：表单 -->
+                <div class="order-form-main">
+                    <form id="orderForm" class="order-form" method="POST">
+                        
+                        <div class="form-section">
+                            <h3 data-i18n="form-section-title">📋 您的資料</h3>
+                            
+                            <div class="form-group">
+                                <label for="fullName"><span data-i18n="form-name">姓名(實名制)</span> <span class="required">*</span></label>
+                                <input type="text" id="fullName" name="姓名" required data-i18n="form-name-placeholder" placeholder="請輸入您的全名">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email"><span data-i18n="form-email">電子郵件</span> <span class="required">*</span></label>
+                                    <input type="email" id="email" name="電子郵件" required data-i18n="form-email-placeholder" placeholder="your@email.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone"><span data-i18n="form-phone">電話號碼</span> <span class="required">*</span></label>
+                                    <input type="tel" id="phone" name="電話號碼" required data-i18n="form-phone-placeholder" placeholder="+886 912345678">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><span data-i18n="form-country">國家/地區</span> <span class="required">*</span></label>
+                                <input type="hidden" id="country" name="國家地區" value="台灣">
+                                <div class="card-select-group country-cards" id="countryCards" role="group" aria-label="國家/地區">
+                                    <button type="button" class="select-card selected" data-value="TW" data-label="台灣" aria-pressed="true">
+                                        <span class="select-card-icon">🇹🇼</span>
+                                        <span class="select-card-title" data-i18n="form-country-tw">台灣 Taiwan</span>
+                                    </button>
+                                    <button type="button" class="select-card country-card-hidden" data-value="MY" data-label="馬來西亞" aria-pressed="false" hidden>
+                                        <span class="select-card-icon">🇲🇾</span>
+                                        <span class="select-card-title" data-i18n="form-country-my">馬來西亞 Malaysia</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <input type="hidden" id="industry" name="行業" value="其他">
+                            
+                            <div class="form-group" id="regionFieldGroup">
+                                <label><span data-i18n="form-region">希望評估時間地點</span> <span class="required">*</span></label>
+                                <input type="hidden" id="region" name="評估地區" value="">
+                                <div class="card-select-group region-cards" id="regionCards" role="group" aria-label="評估時間地點" aria-invalid="false">
+                                    <p class="card-select-loading" data-i18n="form-region-loading">載入中...</p>
+                                </div>
+                                <small class="form-hint" data-i18n="form-region-hint">💡 點選卡片選擇場次，地點由系統自動更新</small>
+                                <p class="form-field-error" id="regionFieldError" role="alert">請選擇評估時間地點</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lineId" data-i18n="form-line">LINE ID（選填，方便我們聯繫您）</label>
+                                <input type="text" id="lineId" name="LINE_ID" data-i18n="form-line-placeholder" placeholder="請輸入您的 LINE ID">
+                                <small class="form-hint" data-i18n="form-line-hint">💡 提供 LINE ID 讓我們能更快速為您服務</small>
+                            </div>
+                        </div>
+                        <!--
+                        <div class="form-section">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="termsCheckbox" name="terms" required>
+                                <span>我同意 <a href="#" target="_blank">服務條款</a> 和 <a href="#" target="_blank">隱私政策</a></span>
+                            </label>
+                        </div> -->
+                        
+                        <!-- 提交按鈕 -->
+                        <div class="form-buttons">
+                            <button type="submit" id="submitBtn" class="submit-info-btn" disabled>
+                                <span data-i18n="form-submit">📝 提交資料</span>
+                            </button>
+                        </div>
+                        
+                        <div class="secure-notice">
+                            <span>🔒</span>
+                            <span data-i18n="form-secure">您的資料將安全受到保護</span>
+                        </div>
+                        <!--
+                        <div class="view-data-link">
+                            <a href="records.html" target="_blank">📊 查看已儲存的資料</a>
+                        </div> -->
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js?v=2024112202" defer></script>
+    <script src="script.js?v=2024112202" defer></script>
+</body>
+</html>
+
