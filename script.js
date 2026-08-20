@@ -329,7 +329,7 @@ function showSuccessPage(userName, userRegion) {
             <h2 style="color: #2ecc71; margin-bottom: 10px;">提交成功！</h2>
             <p style="font-size: 1.1rem; color: #333; margin-bottom: 30px;">
                 感謝 <strong>${userName}</strong>！<br>
-                您已成功報名${regionText}，
+                您已成功報名「AI+自媒體商模研討」${regionText}，
             </p>
             
             <div style="margin: 30px auto; max-width: 500px;">
@@ -341,7 +341,7 @@ function showSuccessPage(userName, userRegion) {
                         💬 透過 LINE 聯繫
                     </h4>
                     <div class="qr-code-container" style="background: white; padding: 20px; border-radius: 10px; display: inline-block; margin-bottom: 10px;">
-                        <img src="data/line-qrcode.png.jpg" alt="LINE QR Code" class="loaded" style="width: 180px; height: 180px; display: block; opacity: 1;" onerror="this.onerror=null; this.src=''; this.alt='QR Code 無法載入，請點下方按鈕加入';">
+                        <img src="data/line-qrcode.png.jpg?v=20260820" alt="LINE QR Code" class="loaded" style="width: 180px; height: 180px; display: block; opacity: 1;" onerror="this.onerror=null; this.src=''; this.alt='QR Code 無法載入，請點下方按鈕加入';">
                     </div>
                     <p style="color: white; font-size: 0.9rem; opacity: 0.95; margin-top: 10px;">
                         掃描 QR Code 加入 LINE 官方社群<br>
