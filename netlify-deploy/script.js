@@ -286,8 +286,7 @@ function initFAQ() {
 
 // CTA按钮点击处理 - 打开模态框
 function initCTAButtons() {
-    const ctaButtons = document.querySelectorAll('.cta-button');
-    const modal = document.getElementById('orderModal');
+    const ctaButtons = document.querySelectorAll('.cta-button, .js-open-signup');
     
     ctaButtons.forEach(button => {
         button.addEventListener('click', () => {
@@ -329,7 +328,7 @@ function showSuccessPage(userName, userRegion) {
             <h2 style="color: #2ecc71; margin-bottom: 10px;">提交成功！</h2>
             <p style="font-size: 1.1rem; color: #333; margin-bottom: 30px;">
                 感謝 <strong>${userName}</strong>！<br>
-                您已成功報名「AI+自媒體商模研討」${regionText}，
+                您已成功報名「AI自動獲客系統」${regionText}，
             </p>
             
             <div style="margin: 30px auto; max-width: 500px;">
@@ -859,42 +858,55 @@ function renderRegionCards(regions, country) {
     }
 }
 
+let regionLoadToken = 0;
+
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 async function loadRegionCards(country = 'TW') {
     const container = document.getElementById('regionCards');
     if (!container) {
         console.warn('⚠️ 找不到評估地點卡片容器');
         return;
     }
-    
+
+    const token = ++regionLoadToken;
     console.log('📍 正在載入評估地點卡片...（國家: ' + country + '）');
     regionsLoading = true;
     updateSubmitButtonState();
     clearRegionSelection();
     container.innerHTML = '<p class="card-select-loading">載入中...</p>';
-    
-    try {
-        const response = await fetch(GOOGLE_SCRIPT_URL + '?action=getRegions&country=' + country);
-        const result = await response.json();
-        
-        if (result.success && result.regions?.length > 0) {
-            renderRegionCards(result.regions, country);
-            console.log('✅ 成功載入 ' + result.regions.length + ' 個評估地點（' + country + '）');
-        } else {
-            console.warn('⚠️ 載入評估地點失敗，使用預設');
-            const fallback = country === 'MY'
-                ? [{ id: 'my1', text: '待定 - 吉隆坡地點' }]
-                : [{ id: 'tw1', text: '待定 - 台灣地點' }];
-            renderRegionCards(fallback, country);
+
+    let attempt = 0;
+    while (token === regionLoadToken) {
+        attempt += 1;
+        if (attempt > 1) {
+            const delay = Math.min(1000 * Math.pow(2, attempt - 2), 8000);
+            container.innerHTML = '<p class="card-select-loading">載入失敗，正在重新載入...</p>';
+            await wait(delay);
+            if (token !== regionLoadToken) return;
+            container.innerHTML = '<p class="card-select-loading">載入中...</p>';
         }
-    } catch (error) {
-        console.error('❌ 載入評估地點錯誤:', error);
-        const fallback = country === 'MY'
-            ? [{ id: 'my1', text: '待定 - 吉隆坡地點' }]
-            : [{ id: 'tw1', text: '待定 - 台灣地點' }];
-        renderRegionCards(fallback, country);
-    } finally {
-        regionsLoading = false;
-        updateSubmitButtonState();
+
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL + '?action=getRegions&country=' + country + '&_=' + Date.now());
+            const result = await response.json();
+            if (token !== regionLoadToken) return;
+
+            if (result.success && result.regions?.length > 0) {
+                renderRegionCards(result.regions, country);
+                console.log('✅ 成功載入 ' + result.regions.length + ' 個評估地點（' + country + '）');
+                regionsLoading = false;
+                updateSubmitButtonState();
+                return;
+            }
+
+            console.warn('⚠️ 載入評估地點失敗，準備重試', result);
+        } catch (error) {
+            if (token !== regionLoadToken) return;
+            console.error('❌ 載入評估地點錯誤，準備重試:', error);
+        }
     }
 }
 

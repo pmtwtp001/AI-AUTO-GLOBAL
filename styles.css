@@ -194,11 +194,21 @@ body {
     object-fit: cover;
 }
 
+.hero-image-signup {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
 .hero-top-image {
     width: 100%;
     height: auto;
     display: block;
     object-fit: cover;
+    cursor: pointer;
 }
 
 /* 顶部横幅 */

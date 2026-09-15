@@ -185,11 +185,11 @@ function doPost(e) {
     // ========================================
     // 2. 發送通知郵件給推廣人員
     // ========================================
-    const promoterSubject = `🎯 新客戶報名「AI+自媒體商模研討」- ${customerName}`;
+    const promoterSubject = `🎯 新客戶報名「AI自動獲客系統」- ${customerName}`;
     const promoterBody = `
 親愛的推廣夥伴，
 
-恭喜！您有一位新客戶報名「AI+自媒體商模研討」！
+恭喜！您有一位新客戶報名「AI自動獲客系統」！
 
 === 📋 客戶資訊 ===
 姓名：${customerName}
@@ -214,7 +214,7 @@ WhatsApp：${customerWhatsapp}
 祝您成交順利！🎉
 
 ---
-AI+自媒體商模研討
+AI自動獲客系統
 自動通知系統
     `.trim();
     
@@ -233,7 +233,7 @@ AI+自媒體商模研討
     // 3. 發送確認郵件給報名客戶
     // ========================================
     if (customerEmail) {
-      const customerSubject = `感謝您報名「AI+自媒體商模研討」`;
+      const customerSubject = `感謝您報名「AI自動獲客系統」`;
       
       // 準備地區信息顯示
       const regionInfo = customerRegion ? `\n\n記得您的時間與地址：${customerRegion}` : '';
@@ -241,7 +241,7 @@ AI+自媒體商模研討
       const customerBody = `
 ${customerName}，
 
-感謝您對「AI+自媒體商模研討」有興趣！${regionInfo}
+感謝您對「AI自動獲客系統」有興趣！${regionInfo}
 
 歡迎您的到來！
 
@@ -250,10 +250,10 @@ ${customerName}，
 
 🔑 密碼：13579
 
-我們期待與您在社群中見面，一起探索「AI+自媒體商模研討」的無限可能！🚀
+我們期待與您在社群中見面，一起探索「AI自動獲客系統」的無限可能！🚀
 
 ---
-AI+自媒體商模研討 團隊
+AI自動獲客系統 團隊
       `.trim();
       
       try {
