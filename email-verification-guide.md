@@ -136,7 +136,7 @@ Click the button below to activate:
 
 **郵件內容範例：**
 ```
-主旨：🎉 新報名：AI自動獲客系統
+主旨：🎉 新報名：AI KOL 养成计划
 
 姓名：測試用戶
 電子郵件：test@example.com

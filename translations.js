@@ -33,7 +33,7 @@ const translations = {
         'audience-1-text': '🌍 在這個AI時代，你不需要等待別人給你機會。現在，人人都能用AI打造個人品牌、開啟第二收入，即使沒有技術、沒有團隊，也能靠AI+自媒體創造被動收入！',
         'audience-2-title': '做招商加盟的你',
         'audience-2-subtitle': '保險團隊 / 微商 / 餐飲招商',
-        'audience-2-text': '🌍 我們幫助你建立一套完整的「AI自動獲客系統」——從AI工具應用、內容行銷、品牌打造，到獲利變現，一步步帶你從0開始，找到你的人生新方向。',
+        'audience-2-text': '🌍 我們幫助你建立一套完整的「AI KOL 养成计划」——從AI工具應用、內容行銷、品牌打造，到獲利變現，一步步帶你從0開始，找到你的人生新方向。',
         'audience-3-title': '每天上班打卡的你',
         'audience-3-subtitle': '行政 / 會計 / 助理 / 客服 / 行銷 / 內勤業務 / 社群小編',
         'audience-3-text': '🌍 無論你是媽媽、上班族、自由工作者、或剛起步的創業者，只要你願意學習、願意改變，這套系統就能讓你用AI放大你的能力，讓世界看見你、聽見你、並願意為你的價值付費。',
@@ -56,7 +56,7 @@ const translations = {
         'after-5': '✅ 工作有熱情，生活也重新發光。',
         
         // 新日常場景
-        'daily-life-title': '有了AI自動獲客系統之後....',
+        'daily-life-title': '有了AI KOL 养成计划之後....',
         'scenario-1': '起床時不再擔心要塞車出門',
         'scenario-2': '有客戶自動報名或預約了解服務',
         'scenario-3': '系統已自動發出感謝或回覆，加line 或 whatsapp 或 簡訊通知客戶',
@@ -69,19 +69,19 @@ const translations = {
         'urgency-badge': '報名人數已超過 92%，優惠隨時截止',
         'mid-cta-original': '原價 NT$2,000元',
         'mid-cta-current': '✅ 現在限時線上報名中',
-        'package-info': 'AI自動獲客系統',
+        'package-info': 'AI KOL 养成计划',
         
         // 學員評價
         'testimonials-title': '真實學員回饋',
         'testimonial-1-name': '林先生',
         'testimonial-1-role': '銀行經理',
-        'testimonial-1-text': '有了AI自動獲客系統，原來愛運動的我也能成為網路自媒體創業者， 直接跟著實操，收入很快超過我上班的收入，現在有非常多的時間可以騎腳踏車,爬山,游泳,練球,等等，生活品質大大提升',
+        'testimonial-1-text': '有了AI KOL 养成计划，原來愛運動的我也能成為網路自媒體創業者， 直接跟著實操，收入很快超過我上班的收入，現在有非常多的時間可以騎腳踏車,爬山,游泳,練球,等等，生活品質大大提升',
         'testimonial-2-name': '高小姐',
         'testimonial-2-role': '餐飲業者',
-        'testimonial-2-text': '報名AI自動獲客系統，一開始還有點懷疑，就試試吧。沒想到一啟動系統，不到一週，就有人自己找上門了！真的太神奇了',
+        'testimonial-2-text': '報名AI KOL 养成计划，一開始還有點懷疑，就試試吧。沒想到一啟動系統，不到一週，就有人自己找上門了！真的太神奇了',
         'testimonial-3-name': '曾小姐',
         'testimonial-3-role': '護理師',
-        'testimonial-3-text': '高壓力的工作環境下，如果沒有樂觀的心態，真的很難撐下去，很開心遇到AI自動獲客系統，本來還擔心太複雜，沒想到有團隊幫忙，不只找到方法與機會，還可以學會最先進的AI與自媒體變現能力，真的太棒了。',
+        'testimonial-3-text': '高壓力的工作環境下，如果沒有樂觀的心態，真的很難撐下去，很開心遇到AI KOL 养成计划，本來還擔心太複雜，沒想到有團隊幫忙，不只找到方法與機會，還可以學會最先進的AI與自媒體變現能力，真的太棒了。',
         
         // FAQ
         'faq-title': '常見問題',
@@ -144,7 +144,7 @@ const translations = {
         'feature-2': '✅ 从零开始，用AI开启你的创业人生！',
         'feature-3': '✅ 不需要懂技术，不需要大资金，只要愿意学、愿意行动',
         'feature-4': '✅ 下一波创业潮，不是开店、不是加盟，而是「AI＋自媒体」',
-        'original-price': 'AI自动获客系统',
+        'original-price': 'AI KOL 养成计划',
         'current-price': '✅ 立即了解',
         'highlight': '限时免费',
         'urgency-text': '⏱️ 优惠结束 → 立刻回到 NT$2,000！截止 11.59pm ⏱️',
@@ -160,7 +160,7 @@ const translations = {
         'audience-1-text': '🌍 在这个AI时代，你不需要等待别人给你机会。现在，人人都能用AI打造个人品牌、开启第二收入，即使没有技术、没有团队，也能靠AI+自媒体创造被动收入！',
         'audience-2-title': '做招商加盟的你',
         'audience-2-subtitle': '保险团队 / 微商 / 餐饮招商',
-        'audience-2-text': '🌍 我们帮助你建立一套完整的「AI自动获客系统」——从AI工具应用、内容营销、品牌打造，到获利变现，一步步带你从0开始，找到你的人生新方向。',
+        'audience-2-text': '🌍 我们帮助你建立一套完整的「AI KOL 养成计划」——从AI工具应用、内容营销、品牌打造，到获利变现，一步步带你从0开始，找到你的人生新方向。',
         'audience-3-title': '每天上班打卡的你',
         'audience-3-subtitle': '行政 / 会计 / 助理 / 客服 / 营销 / 内勤业务 / 社群小编',
         'audience-3-text': '🌍 无论你是妈妈、上班族、自由工作者、或刚起步的创业者，只要你愿意学习、愿意改变，这套系统就能让你用AI放大你的能力，让世界看见你、听见你、并愿意为你的价值付费。',
@@ -179,7 +179,7 @@ const translations = {
         'after-3': '✅ 收入自动运转，时间自由又踏实。',
         'after-4': '✅ 有清楚方向，每一步都看得见成果。',
         'after-5': '✅ 工作有热情，生活也重新发光。',
-        'daily-life-title': '有了AI自动获客系统之后....',
+        'daily-life-title': '有了AI KOL 养成计划之后....',
         'scenario-1': '起床时不再担心要塞车出门',
         'scenario-2': '有客户自动报名或预约了解服务',
         'scenario-3': '系统已自动发出感谢或回复，加line 或 whatsapp 或 短信通知客户',
@@ -190,17 +190,17 @@ const translations = {
         'urgency-badge': '报名人数已超过 92%，优惠随时截止',
         'mid-cta-original': '原价 NT$2,000元',
         'mid-cta-current': '✅ 现在限时在线报名中',
-        'package-info': 'AI自动获客系统',
+        'package-info': 'AI KOL 养成计划',
         'testimonials-title': '真实学员反馈',
         'testimonial-1-name': '林先生',
         'testimonial-1-role': '银行经理',
-        'testimonial-1-text': '有了AI自动获客系统，原来爱运动的我也能成为网络自媒体创业者， 直接跟着实操，收入很快超过我上班的收入，现在有非常多的时间可以骑脚踏车,爬山,游泳,练球,等等，生活品质大大提升',
+        'testimonial-1-text': '有了AI KOL 养成计划，原来爱运动的我也能成为网络自媒体创业者， 直接跟着实操，收入很快超过我上班的收入，现在有非常多的时间可以骑脚踏车,爬山,游泳,练球,等等，生活品质大大提升',
         'testimonial-2-name': '高小姐',
         'testimonial-2-role': '餐饮业者',
-        'testimonial-2-text': '报名AI自动获客系统，一开始还有点怀疑，就试试吧。没想到一启动系统，不到一周，就有人自己找上门了！真的太神奇了',
+        'testimonial-2-text': '报名AI KOL 养成计划，一开始还有点怀疑，就试试吧。没想到一启动系统，不到一周，就有人自己找上门了！真的太神奇了',
         'testimonial-3-name': '曾小姐',
         'testimonial-3-role': '护理师',
-        'testimonial-3-text': '高压力的工作环境下，如果没有乐观的心态，真的很难撑下去，很开心遇到AI自动获客系统，本来还担心太复杂，没想到有团队帮忙，不只找到方法与机会，还可以学会最先进的AI与自媒体变现能力，真的太棒了。',
+        'testimonial-3-text': '高压力的工作环境下，如果没有乐观的心态，真的很难撑下去，很开心遇到AI KOL 养成计划，本来还担心太复杂，没想到有团队帮忙，不只找到方法与机会，还可以学会最先进的AI与自媒体变现能力，真的太棒了。',
         'faq-title': '常见问题',
         'faq-q1': '可以试试看吗？',
         'faq-a1': '当然可以，系统目前很成熟，已经有非常多国家的学员配合。',
@@ -472,7 +472,7 @@ function updateSocialMediaImage(lang) {
         console.log('✅ 匹配到英文，社群/主圖:', shareImageName);
     } else {
         shareImageName = 'share-og-20260915v2.jpg';
-        heroImageName = '1.jpg';
+        heroImageName = '1.png';
         console.log('✅ 繁體中文：社群分享', shareImageName, '、頁面主圖', heroImageName);
     }
     
@@ -512,7 +512,7 @@ function updateSocialMediaImage(lang) {
         console.log('✅ 已更新頁面主圖片為:', heroImageName);
     }
     
-    // 🖼️ 更新頂部圖片（top.jpg）
+    // 🖼️ 更新頂部圖片（top.png）
     let topImageName;
     if (lang === 'zh-CN') {
         topImageName = 'topC.png';
@@ -521,7 +521,7 @@ function updateSocialMediaImage(lang) {
         topImageName = 'topE.png';
         console.log('✅ 匹配到英文，使用頂部圖片:', topImageName);
     } else {
-        topImageName = 'top.jpg';
+        topImageName = 'top.png';
         console.log('✅ 使用繁體中文頂部圖片:', topImageName);
     }
     

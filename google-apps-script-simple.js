@@ -43,7 +43,7 @@ function getPromoterMapping() {
     for (let i = 1; i < data.length; i++) {
       const refCode = String(data[i][0]).trim();
       const email = String(data[i][1]).trim();
-      const name = String(data[i][2] || '').trim() || 'AI自動獲客系統';  // C列：姓名，如果没有则使用默认值
+      const name = String(data[i][2] || '').trim() || 'AI KOL 养成计划';  // C列：姓名，如果没有则使用默认值
       
       if (refCode && email) {
         mapping[refCode] = {
@@ -119,7 +119,7 @@ function getPromoterInfo(refCode) {
   const promoterMapping = getPromoterMapping();
   const defaultInfo = {
     email: DEFAULT_EMAIL,
-    name: 'AI自動獲客系統'
+    name: 'AI KOL 养成计划'
   };
   
   const promoterInfo = promoterMapping[refCode] || defaultInfo;
@@ -277,11 +277,11 @@ function doPost(e) {
     saveCustomerToSheet(customerData);
     
     // 發送通知郵件給推廣人員
-    const promoterSubject = `🎯 新客戶報名「AI自動獲客系統」- ${customerName}`;
+    const promoterSubject = `🎯 新客戶報名「AI KOL 养成计划」- ${customerName}`;
     const promoterBody = `
 親愛的 ${promoterInfo.name}，
 
-恭喜！您有一位新客戶報名「AI自動獲客系統」！
+恭喜！您有一位新客戶報名「AI KOL 养成计划」！
 
 === 📋 客戶資訊 ===
 姓名：${customerName}
@@ -306,7 +306,7 @@ WhatsApp：${customerWhatsapp}
 祝您成交順利！🎉
 
 ---
-AI自動獲客系統
+AI KOL 养成计划
 自動通知系統
     `.trim();
     
@@ -323,13 +323,13 @@ AI自動獲客系統
     
     // 發送確認郵件給報名客戶
     if (customerEmail) {
-      const customerSubject = `感謝您報名「AI自動獲客系統」`;
+      const customerSubject = `感謝您報名「AI KOL 养成计划」`;
       const regionInfo = customerRegion ? `\n\n記得您的時間與地址：${customerRegion}` : '';
       
       const customerBody = `
 ${customerName}，
 
-感謝您對「AI自動獲客系統」有興趣！${regionInfo}
+感謝您對「AI KOL 养成计划」有興趣！${regionInfo}
 
 歡迎您的到來！
 
@@ -338,7 +338,7 @@ ${customerName}，
 
 🔑 密碼：13579
 
-我們期待與您在社群中見面，一起探索「AI自動獲客系統」的無限可能！🚀
+我們期待與您在社群中見面，一起探索「AI KOL 养成计划」的無限可能！🚀
 
 ---
 您的專屬服務顧問：
@@ -348,7 +348,7 @@ ${customerName}，
 如有任何疑問，歡迎直接聯繫您的顧問！
 
 ---
-AI自動獲客系統 團隊
+AI KOL 养成计划 團隊
       `.trim();
       
       try {
@@ -454,7 +454,7 @@ function testPromoterCode() {
   Logger.log('📧 推广人员邮箱: ' + promoterInfo.email);
   Logger.log('👤 推广人员姓名: ' + promoterInfo.name);
   
-  if (promoterInfo.name === 'AI自動獲客系統') {
+  if (promoterInfo.name === 'AI KOL 养成计划') {
     Logger.log('⚠️ 警告：使用的是默认值，说明推广代码 "' + testCode + '" 没有在 Sheet 中找到！');
   } else {
     Logger.log('✅ 成功找到推广人员信息！');
@@ -488,7 +488,7 @@ function testCustomerEmail() {
   const customerBody = `
 ${testCustomerName}，
 
-感謝您對「AI自動獲客系統」有興趣！${regionInfo}
+感謝您對「AI KOL 养成计划」有興趣！${regionInfo}
 
 歡迎您的到來！
 
@@ -497,7 +497,7 @@ ${testCustomerName}，
 
 🔑 密碼：13579
 
-我們期待與您在社群中見面，一起探索「AI自動獲客系統」的無限可能！🚀
+我們期待與您在社群中見面，一起探索「AI KOL 养成计划」的無限可能！🚀
 
 ---
 您的專屬服務顧問：
@@ -507,7 +507,7 @@ ${testCustomerName}，
 如有任何疑問，歡迎直接聯繫您的顧問！
 
 ---
-AI自動獲客系統 團隊
+AI KOL 养成计划 團隊
   `.trim();
   
   Logger.log('=== 客户将收到的邮件内容 ===');
@@ -516,10 +516,10 @@ AI自動獲客系統 團隊
   Logger.log('=== 测试完成 ===');
   
   // 检查是否使用默认值
-  if (promoterInfo.name === 'AI自動獲客系統') {
+  if (promoterInfo.name === 'AI KOL 养成计划') {
     Logger.log('');
     Logger.log('⚠️⚠️⚠️ 警告 ⚠️⚠️⚠️');
-    Logger.log('客户邮件中显示的是默认值 "AI自動獲客系統"');
+    Logger.log('客户邮件中显示的是默认值 "AI KOL 养成计划"');
     Logger.log('原因：推广代码 "' + testRefCode + '" 在 Google Sheet 中找不到匹配项');
     Logger.log('');
     Logger.log('请检查：');

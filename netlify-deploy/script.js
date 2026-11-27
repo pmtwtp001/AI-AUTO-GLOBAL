@@ -328,7 +328,7 @@ function showSuccessPage(userName, userRegion) {
             <h2 style="color: #2ecc71; margin-bottom: 10px;">提交成功！</h2>
             <p style="font-size: 1.1rem; color: #333; margin-bottom: 30px;">
                 感謝 <strong>${userName}</strong>！<br>
-                您已成功報名「AI自動獲客系統」${regionText}，
+                您已成功報名「AI KOL 养成计划」${regionText}，
             </p>
             
             <div style="margin: 30px auto; max-width: 500px;">

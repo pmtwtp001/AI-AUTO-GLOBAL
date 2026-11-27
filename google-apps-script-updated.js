@@ -185,11 +185,11 @@ function doPost(e) {
     // ========================================
     // 2. 發送通知郵件給推廣人員
     // ========================================
-    const promoterSubject = `🎯 新客戶報名「AI自動獲客系統」- ${customerName}`;
+    const promoterSubject = `🎯 新客戶報名「AI KOL 养成计划」- ${customerName}`;
     const promoterBody = `
 親愛的推廣夥伴，
 
-恭喜！您有一位新客戶報名「AI自動獲客系統」！
+恭喜！您有一位新客戶報名「AI KOL 养成计划」！
 
 === 📋 客戶資訊 ===
 姓名：${customerName}
@@ -214,7 +214,7 @@ WhatsApp：${customerWhatsapp}
 祝您成交順利！🎉
 
 ---
-AI自動獲客系統
+AI KOL 养成计划
 自動通知系統
     `.trim();
     
@@ -233,7 +233,7 @@ AI自動獲客系統
     // 3. 發送確認郵件給報名客戶
     // ========================================
     if (customerEmail) {
-      const customerSubject = `感謝您報名「AI自動獲客系統」`;
+      const customerSubject = `感謝您報名「AI KOL 养成计划」`;
       
       // 準備地區信息顯示
       const regionInfo = customerRegion ? `\n\n記得您的時間與地址：${customerRegion}` : '';
@@ -241,7 +241,7 @@ AI自動獲客系統
       const customerBody = `
 ${customerName}，
 
-感謝您對「AI自動獲客系統」有興趣！${regionInfo}
+感謝您對「AI KOL 养成计划」有興趣！${regionInfo}
 
 歡迎您的到來！
 
@@ -250,10 +250,10 @@ ${customerName}，
 
 🔑 密碼：13579
 
-我們期待與您在社群中見面，一起探索「AI自動獲客系統」的無限可能！🚀
+我們期待與您在社群中見面，一起探索「AI KOL 养成计划」的無限可能！🚀
 
 ---
-AI自動獲客系統 團隊
+AI KOL 养成计划 團隊
       `.trim();
       
       try {
